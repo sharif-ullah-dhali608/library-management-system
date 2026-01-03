@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="12f48328-9858-4c3c-95d0-25f57ba30ff2" name="Changes" comment="Update Project" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="JavaScript File" />
+        <option value="CSS File" />
+        <option value="HTML File" />
+        <option value="Class" />
+        <option value="Interface" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <branch-grouping />
+    <option name="PUSH_TAGS">
+      <GitPushTagMode>
+        <option name="argument" value="--tags" />
+        <option name="title" value="All" />
+      </GitPushTagMode>
+    </option>
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="Sharif" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="RESET_MODE" value="SOFT" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;sharif-ullah-dhali608&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/sharif-ullah-dhali608/library-management-system.git&quot;,
+    &quot;accountId&quot;: &quot;76b77f97-6621-4cd2-b11a-be4de994afc0&quot;
+  }
+}</component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 0
+}</component>
+  <component name="ProjectId" id="2v8VFxXbnqSqPOtyguHFivQO67p" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
+    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
+    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
+    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
+    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;Spring Boot.LibraryManagementSystemApplication.executor&quot;: &quot;Run&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/sharifullah/Documents/Program/Java Project/Library Management System&quot;,
+    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;project.propVCSSupport.DirectoryMappings&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  },
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;mysql&quot;
+    ]
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/main/resources/templates/admin" />
+      <recent name="$PROJECT_DIR$/src/main/resources/static/css/authentication" />
+      <recent name="$PROJECT_DIR$/src/main/resources/templates/authentication" />
+      <recent name="$PROJECT_DIR$/src/main/resources/static/Images" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/main/resources/templates/user/html" />
+      <recent name="$PROJECT_DIR$/src/main/resources/static/user/css" />
+      <recent name="$PROJECT_DIR$/src/main/resources/static/user" />
+      <recent name="$PROJECT_DIR$/src/main/resources/static/css" />
+      <recent name="$PROJECT_DIR$/src/main/resources/templates/user/css" />
+    </key>
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="bd.edu.seu.library_management_system" />
+    </key>
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="bd.edu.seu.library_management_system.authentication.model" />
+      <recent name="bd.edu.seu.library_management_system" />
+      <recent name="bd.edu.seu.library_management_system.admin.service" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="Library Management System" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="Library Management System" />
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
+    <configuration name="LibraryManagementSystemApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+      <module name="library_management_system" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="bd.edu.seu.library_management_system.LibraryManagementSystemApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-fdfe4dae3a2d-intellij.indexing.shared.core-IU-243.22562.218" />
+        <option value="bundled-js-predefined-d6986cc7102b-deb605915726-JavaScript-IU-243.22562.218" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="StructureViewState">
+    <option name="selectedTab" value="Logical" />
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="12f48328-9858-4c3c-95d0-25f57ba30ff2" name="Changes" comment="" />
+      <created>1743526588362</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1743526588362</updated>
+      <workItem from="1743526589226" duration="7806000" />
+      <workItem from="1743653585077" duration="18000" />
+      <workItem from="1743951106606" duration="120000" />
+      <workItem from="1743955145577" duration="147000" />
+      <workItem from="1743959953499" duration="3000" />
+      <workItem from="1743960169116" duration="51000" />
+      <workItem from="1743960557074" duration="214000" />
+      <workItem from="1745418753542" duration="869000" />
+      <workItem from="1745419761971" duration="1531000" />
+      <workItem from="1745428577350" duration="5850000" />
+      <workItem from="1745435154224" duration="9787000" />
+      <workItem from="1745445066326" duration="986000" />
+      <workItem from="1745468822941" duration="4510000" />
+      <workItem from="1745473594522" duration="224000" />
+      <workItem from="1745475228654" duration="2206000" />
+      <workItem from="1745477845466" duration="7094000" />
+      <workItem from="1745488327107" duration="27144000" />
+      <workItem from="1745658562637" duration="30821000" />
+      <workItem from="1745690198907" duration="14681000" />
+      <workItem from="1745729794608" duration="21353000" />
+      <workItem from="1745756752170" duration="2017000" />
+      <workItem from="1745761518577" duration="19301000" />
+      <workItem from="1745811712609" duration="526000" />
+      <workItem from="1745825091305" duration="10562000" />
+      <workItem from="1745838974584" duration="1463000" />
+      <workItem from="1745843784548" duration="186000" />
+      <workItem from="1745917391976" duration="3960000" />
+      <workItem from="1745923406630" duration="978000" />
+      <workItem from="1746003413590" duration="69000" />
+      <workItem from="1746003485476" duration="13587000" />
+      <workItem from="1746018455378" duration="10000" />
+      <workItem from="1746522200407" duration="945000" />
+      <workItem from="1746528451300" duration="608000" />
+      <workItem from="1747239324177" duration="2480000" />
+      <workItem from="1747241813019" duration="9117000" />
+      <workItem from="1747296342003" duration="1739000" />
+      <workItem from="1747298902925" duration="1392000" />
+      <workItem from="1747387306091" duration="4077000" />
+      <workItem from="1748256427382" duration="675000" />
+      <workItem from="1748265806768" duration="2349000" />
+      <workItem from="1748279255706" duration="639000" />
+      <workItem from="1748331236302" duration="2022000" />
+      <workItem from="1748335257618" duration="180000" />
+      <workItem from="1748338401321" duration="1685000" />
+      <workItem from="1750518343283" duration="512000" />
+      <workItem from="1750534360774" duration="95000" />
+      <workItem from="1752765249969" duration="6000" />
+      <workItem from="1752765267190" duration="4312000" />
+      <workItem from="1752866631720" duration="226000" />
+      <workItem from="1753466254756" duration="1521000" />
+      <workItem from="1753468507521" duration="1687000" />
+      <workItem from="1753471112201" duration="2384000" />
+      <workItem from="1753473506372" duration="1553000" />
+      <workItem from="1754507213234" duration="18000" />
+      <workItem from="1757242079426" duration="1008000" />
+      <workItem from="1758530966112" duration="477000" />
+      <workItem from="1758531458418" duration="415000" />
+      <workItem from="1758533518918" duration="81000" />
+      <workItem from="1758534461486" duration="64000" />
+      <workItem from="1758693450090" duration="2706000" />
+      <workItem from="1758696796972" duration="7767000" />
+      <workItem from="1758735118568" duration="5619000" />
+      <workItem from="1758882290400" duration="740000" />
+      <workItem from="1759649190172" duration="951000" />
+      <workItem from="1759738883658" duration="4443000" />
+      <workItem from="1759867254514" duration="882000" />
+      <workItem from="1760727250750" duration="463000" />
+      <workItem from="1760727822059" duration="652000" />
+      <workItem from="1762056672129" duration="217000" />
+      <workItem from="1762229318101" duration="62000" />
+      <workItem from="1767441247209" duration="794000" />
+      <workItem from="1767447012624" duration="129000" />
+      <workItem from="1767447145584" duration="132000" />
+      <workItem from="1767447306631" duration="144000" />
+      <workItem from="1767447456415" duration="95000" />
+      <workItem from="1767447557214" duration="157000" />
+      <workItem from="1767447721340" duration="74000" />
+      <workItem from="1767447801542" duration="110000" />
+      <workItem from="1767447918169" duration="92000" />
+    </task>
+    <task id="LOCAL-00001" summary="My First Commit">
+      <option name="closed" value="true" />
+      <created>1753466776852</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1753466776852</updated>
+    </task>
+    <task id="LOCAL-00002" summary="My First Commit">
+      <option name="closed" value="true" />
+      <created>1753468575755</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1753468575755</updated>
+    </task>
+    <task id="LOCAL-00003" summary="My Second Commit">
+      <option name="closed" value="true" />
+      <created>1753468952266</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1753468952266</updated>
+    </task>
+    <task id="LOCAL-00004" summary="My Second Commit">
+      <option name="closed" value="true" />
+      <created>1753469085327</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1753469085327</updated>
+    </task>
+    <task id="LOCAL-00005" summary="My Second Commit">
+      <option name="closed" value="true" />
+      <created>1753469182842</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1753469182842</updated>
+    </task>
+    <task id="LOCAL-00006" summary="Change this code">
+      <option name="closed" value="true" />
+      <created>1753469351875</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1753469351875</updated>
+    </task>
+    <task id="LOCAL-00007" summary="All comment line is delete kore dichi">
+      <option name="closed" value="true" />
+      <created>1753470028514</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1753470028514</updated>
+    </task>
+    <task id="LOCAL-00008" summary="Add Database password">
+      <option name="closed" value="true" />
+      <created>1753471198539</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1753471198539</updated>
+    </task>
+    <task id="LOCAL-00009" summary="Update Project">
+      <option name="closed" value="true" />
+      <created>1753472524265</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1753472524265</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="TEXT_FILTER_SETTINGS">
+                <TextFilterSettings>
+                  <option name="MATCH_CASE" value="true" />
+                </TextFilterSettings>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="My First Commit" />
+    <MESSAGE value="Change this code" />
+    <MESSAGE value="All comment line is delete kore dichi" />
+    <MESSAGE value="Add Database password" />
+    <MESSAGE value="My Second Commit" />
+    <MESSAGE value="Update Project" />
+    <option name="LAST_COMMIT_MESSAGE" value="Update Project" />
+  </component>
+</project>

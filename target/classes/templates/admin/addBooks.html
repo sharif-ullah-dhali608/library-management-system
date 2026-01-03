@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Book</title>
+    <link rel="stylesheet" th:href="@{/css/admin/add-book.css}">
+<!--    <link rel="stylesheet" th:href="@{/css/admin/dashboard.css}">-->
+<!--    <link rel="stylesheet" th:href="@{/user/css/navbar.css}">-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+          integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
+          crossorigin="anonymous" referrerpolicy="no-referrer"/>
+
+    <link rel="stylesheet" href="/user/css/home.css">
+
+</head>
+
+<body>
+<div th:replace="admin/fragments :: navbar"></div>
+
+
+
+
+
+
+<nav id="navbar" class="navbar fixed shadow-md">
+    <div class="navbar-brand">
+        Library Dashboard
+    </div>
+    <ul class="navbar-nav">
+        <li class="nav-item active">
+            <a href="/" class="nav-link">Home</a>
+        </li>
+        <li class="nav-item">
+            <a href="/home" class="nav-link">Books</a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fas fa-bell"></i>
+                <span
+                        class="inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-600 bg-red-100 rounded-full">5</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <div id="profileInfo" class="profile-info" >
+<!--                          <img alt="" th:src="*{'data:image/png;base64;,'+ book.image}" class="profile-image">-->
+                <img src="/Image/pic3.jpg" alt="Profile" class="profile-image">
+            </div>
+            <div id="profileDropdown" class="dropdown-menu">
+                <div class="dropdown-item">
+                    <i class="fas fa-user mr-2"></i> View Profile
+                </div>
+                <div class="dropdown-item">
+                    <i class="fas fa-cog mr-2"></i> Settings
+                </div>
+                <div class="dropdown-divider"></div>
+                <a href="/logout" class="dropdown-item">
+                    <i class="fas fa-sign-out-alt mr-2"></i> Logout
+                </a>
+            </div>
+        </li>
+    </ul>
+</nav>
+
+<div class="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 pt-16">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-[16rem,1fr] gap-6">
+        <div class="hidden lg:block sticky top-16 self-start">
+            <div th:replace="admin/fragments :: sidebar"></div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 py-8">
+
+        <div class="backdrop-blur bg-white/10 border border-white/10 shadow-xl rounded-2xl p-6">
+            <h2 class="text-white text-xl font-semibold mb-4">Preview</h2>
+            <div class="bg-white/5 rounded-xl p-6 flex gap-6 items-start">
+                <img id="previewCover" src="/Image/pic1.jpg" alt="Cover" class="w-36 h-48 object-cover rounded-lg shadow"/>
+                <div class="flex-1">
+                    <h3 id="previewTitle" class="text-2xl font-bold text-white mb-2">Book Title</h3>
+                    <p id="previewAuthor" class="text-slate-300 mb-3">by Author</p>
+                    <span id="previewCategory" class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-indigo-600/20 text-indigo-300">Category</span>
+                    <p id="previewFeatured" class="mt-4 text-amber-300 hidden"><i class="fa fa-star mr-1"></i> Featured</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="backdrop-blur bg-white/10 border border-white/10 shadow-xl rounded-2xl p-6">
+            <h2 class="text-white text-xl font-semibold mb-4">Add New Book</h2>
+            <form id="addBookForm" action="/add-book" method="post" th:object="${book}" enctype="multipart/form-data" class="space-y-4">
+                <div class="w-full">
+                    <label class="block text-slate-300 mb-1">Book Title *</label>
+                    <input id="title" name="title" type="text" required class="w-full rounded-md bg-white/10 border border-white/20 text-white px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"/>
+                </div>
+                <div class="w-full">
+                    <label class="block text-slate-300 mb-1">Author *</label>
+                    <input id="author" name="author" type="text" required class="w-full rounded-md bg-white/10 border border-white/20 text-white px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"/>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                    <div>
+                        <label class="block text-slate-300 mb-1">ISBN</label>
+                        <input id="isbn" name="isbn" type="text" class="w-full rounded-md bg-white/10 border border-white/20 text-white px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"/>
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 mb-1">Quantity</label>
+                        <input id="quantity" name="quantity" type="number" min="0" value="1" class="w-full rounded-md bg-white/10 border border-white/20 text-white px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"/>
+                    </div>
+                </div>
+                <div class="w-full">
+                    <label class="block text-slate-300 mb-1">Category</label>
+                    <select id="category" name="category" class="w-full rounded-md bg-white/10 border border-white/20 text-white px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="">-- Select Category --</option>
+                        <option>Programming</option>
+                        <option>Fiction</option>
+                        <option>Science</option>
+                        <option>Non-fiction</option>
+                        <option>Education</option>
+                        <option>Comics</option>
+                        <option>History</option>
+                        <option>Biography</option>
+                    </select>
+                </div>
+                <div class="w-full">
+                    <label class="block text-slate-300 mb-1">Cover Image</label>
+                    <input id="cover" name="imageFile" type="file" accept="image/*" class="block w-full text-slate-200 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-500"/>
+                </div>
+                <div class="w-full">
+                    <label class="block text-slate-500 mb-1">Description</label>
+                    <textarea id="description" name="description" th:field="*{description}" rows="4" class="w-full rounded-md bg-white/10 border border-white/20 text-white px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-fuchsia-500"></textarea>
+                </div>
+<!--                <div>-->
+<!--                    <label class="block text-slate-300 mb-1">Description</label>-->
+<!--                    <textarea id="description" name="description" rows="4" class="w-full rounded-md bg-white/10 border border-white/20 text-white px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>-->
+<!--                </div>-->
+                <div class="flex items-center gap-2">
+                    <input id="featured" name="featured" type="checkbox" class="h-4 w-4 rounded border-white/30 bg-white/10 text-indigo-600 focus:ring-indigo-500"/>
+                    <label for="featured" class="text-slate-300">Featured</label>
+                </div>
+                <div class="flex items-center gap-3 pt-2">
+                    <button id="resetBtn" type="button" class="px-4 py-2 rounded-md bg-white/10 text-slate-200 hover:bg-white/20 transition">Reset</button>
+                    <button id="submitBtn" type="submit" class="px-4 py-2 rounded-md bg-indigo-600 text-white hover:bg-indigo-500 active:scale-[.98] transition">Add Book</button>
+                </div>
+                <p id="formMsg" class="text-sm mt-2 text-slate-300"></p>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    const titleEl = document.getElementById('title');
+    const authorEl = document.getElementById('author');
+    const categoryEl = document.getElementById('category');
+    const coverEl = document.getElementById('cover');
+    const featuredEl = document.getElementById('featured');
+    const form = document.getElementById('addBookForm');
+    const resetBtn = document.getElementById('resetBtn');
+    const msg = document.getElementById('formMsg');
+
+    const previewTitle = document.getElementById('previewTitle');
+    const previewAuthor = document.getElementById('previewAuthor');
+    const previewCategory = document.getElementById('previewCategory');
+    const previewFeatured = document.getElementById('previewFeatured');
+    const previewCover = document.getElementById('previewCover');
+
+    const updatePreview = () => {
+        previewTitle.textContent = titleEl.value || 'Book Title';
+        previewAuthor.textContent = authorEl.value ? `by ${authorEl.value}` : 'by Author';
+        previewCategory.textContent = categoryEl.value || 'Category';
+        previewFeatured.classList.toggle('hidden', !featuredEl.checked);
+    };
+
+    titleEl.addEventListener('input', updatePreview);
+    authorEl.addEventListener('input', updatePreview);
+    categoryEl.addEventListener('change', updatePreview);
+    featuredEl.addEventListener('change', updatePreview);
+
+    coverEl.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            previewCover.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+
+    resetBtn.addEventListener('click', () => {
+        form.reset();
+        previewCover.src = '/Images/pic1.jpg';
+        updatePreview();
+        msg.textContent = '';
+    });
+
+    form.addEventListener('submit', (e) => {
+        if (!titleEl.value.trim() || !authorEl.value.trim()) {
+            e.preventDefault();
+            msg.textContent = 'Please fill in required fields: Title and Author';
+            msg.className = 'text-sm mt-2 text-red-300';
+        }
+    });
+
+    updatePreview();
+</script>
+<div th:replace="admin/fragments :: footer">
+
+</div>
+</body>
+</html>

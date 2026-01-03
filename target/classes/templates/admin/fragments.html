@@ -1,0 +1,113 @@
+<div xmlns:th="http://www.thymeleaf.org">
+    <nav th:fragment="navbar" class="fixed top-0 inset-x-0 z-40 bg-slate-900/80 backdrop-blur border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between">
+            <a href="/" class="text-white font-semibold">Library Admin</a>
+            <button id="sidebarToggle" class="lg:hidden text-slate-200">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <ul class="hidden lg:flex items-center gap-6 text-slate-200">
+                <li><a href="/" class="hover:text-white">Dashboard</a></li>
+                <li><a href="/add-book" class="hover:text-white">Add Book</a></li>
+                <li><a href="/books" class="hover:text-white">All Books</a></li>
+                <li><a href="/members" class="hover:text-white">Users</a></li>
+                <li><a href="/logout" class="text-rose-300 hover:text-rose-200">Logout</a></li>
+            </ul>
+        </div>
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const toggle = document.getElementById('sidebarToggle');
+                const sidebar = document.getElementById('sidebar');
+                if (toggle && sidebar) {
+                    toggle.addEventListener('click', () => {
+                        sidebar.classList.toggle('-translate-x-full');
+                    });
+                }
+            });
+        </script>
+    </nav>
+
+    <aside th:fragment="sidebar" id="sidebar" class="fixed lg:sticky top-14 lg:top-0 left-0 z-30 w-64 h-[calc(100vh-3.5rem)] lg:h-screen bg-slate-900/80 backdrop-blur border-r border-white/10 transform -translate-x-full lg:translate-x-0 transition-transform">
+        <nav class="p-4 text-slate-200 space-y-1">
+            <a href="/add-book" class="block px-3 py-2 rounded hover:bg-white/10">Add Book</a>
+            <a href="/books" class="block px-3 py-2 rounded hover:bg-white/10">Manage Books</a>
+            <a href="/categories" class="block px-3 py-2 rounded hover:bg-white/10">Categories</a>
+            <a href="/settings" class="block px-3 py-2 rounded hover:bg-white/10">Settings</a>
+        </nav>
+    </aside>
+
+    <footer th:fragment="footer" class="mt-10 border-t border-white/10 bg-slate-900/60 text-slate-300">
+        <div class="max-w-7xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p>© 2025 Library Management System</p>
+            <p class="space-x-4">
+                <a href="#" class="hover:text-white">About</a>
+                <a href="#" class="hover:text-white">Contact</a>
+                <a href="#" class="hover:text-white">Privacy</a>
+            </p>
+        </div>
+    </footer>
+</div>
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+<th:block th:fragment="navbar">
+    <nav class="fixed top-0 inset-x-0 z-40 bg-slate-900/80 backdrop-blur border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between">
+            <a href="/" class="text-white font-semibold">Library Admin</a>
+            <button id="sidebarToggle" class="lg:hidden text-slate-200">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <ul class="hidden lg:flex items-center gap-6 text-slate-200">
+                <li><a href="/" class="hover:text-white">Dashboard</a></li>
+                <li><a href="/add-book" class="hover:text-white">Add Book</a></li>
+                <li><a href="/books" class="hover:text-white">All Books</a></li>
+                <li><a href="/members" class="hover:text-white">Users</a></li>
+                <li><a href="/logout" class="text-rose-300 hover:text-rose-200">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+</th:block>
+
+<!--<th:block th:fragment="sidebar">-->
+<!--    <aside id="sidebar" class="fixed lg:sticky top-14 lg:top-0 left-0 z-30 w-64 h-[calc(100vh-3.5rem)] lg:h-screen bg-slate-900/80 backdrop-blur border-r border-white/10 transform -translate-x-full lg:translate-x-0 transition-transform">-->
+<!--        <nav class="p-4 text-slate-200 space-y-1">-->
+<!--            <a href="/add-book" class="block px-3 py-2 rounded hover:bg-white/10">Add Book</a>-->
+<!--            <a href="/books" class="block px-3 py-2 rounded hover:bg-white/10">Manage Books</a>-->
+<!--            <a href="/categories" class="block px-3 py-2 rounded hover:bg-white/10">Categories</a>-->
+<!--            <a href="/settings" class="block px-3 py-2 rounded hover:bg-white/10">Settings</a>-->
+<!--        </nav>-->
+<!--    </aside>-->
+<!--</th:block>-->
+
+<!--<th:block th:fragment="footer">-->
+<!--    <footer class="mt-10 border-t border-white/10 bg-slate-900/60 text-slate-300">-->
+<!--        <div class="max-w-7xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-3">-->
+<!--            <p>© 2025 Library Management System</p>-->
+<!--            <p class="space-x-4">-->
+<!--                <a href="#" class="hover:text-white">About</a>-->
+<!--                <a href="#" class="hover:text-white">Contact</a>-->
+<!--                <a href="#" class="hover:text-white">Privacy</a>-->
+<!--            </p>-->
+<!--        </div>-->
+<!--    </footer>-->
+<!--</th:block>-->
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const toggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('sidebar');
+        if (toggle && sidebar) {
+            toggle.addEventListener('click', () => {
+                sidebar.classList.toggle('-translate-x-full');
+            });
+        }
+    });
+    </script>
+</body>
+</html>
+
+

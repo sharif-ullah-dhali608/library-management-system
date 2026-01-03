@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Book</title>
+  <link rel="stylesheet" th:href="@{/css/admin/edit.css}">
+  <link rel="stylesheet" href="/user/css/home.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-violet-950 via-slate-900 to-indigo-950">
+<div class="max-w-6xl mx-auto px-4 pt-10 pb-12">
+  <h1 class="text-2xl font-semibold text-white/90 mb-6">Edit Book</h1>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <div class="backdrop-blur bg-white/10 border border-white/10 shadow-xl rounded-2xl p-6">
+      <h2 class="text-white text-xl font-semibold mb-4">Preview</h2>
+      <div class="bg-white/5 rounded-xl p-6 flex gap-6 items-start">
+        <img id="previewCover" th:src="${book != null and book.photosImagePath != null ? book.photosImagePath : '/Images/pic1.jpg'}" alt="Cover" class="w-36 h-48 object-cover rounded-lg shadow"/>
+        <div class="flex-1">
+          <h3 id="previewTitle" class="text-2xl font-bold text-white mb-2" th:text="${book.title}">Book Title</h3>
+          <p id="previewAuthor" class="text-violet-200 mb-3" th:text="'by ' + ${book.author}">by Author</p>
+          <span id="previewCategory" class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-fuchsia-500/20 text-fuchsia-200" th:text="${book.category}">Category</span>
+          <p id="previewFeatured" class="mt-4 text-amber-300 hidden"><i class="fa fa-star mr-1"></i> Featured</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="backdrop-blur bg-white/10 border border-white/10 shadow-xl rounded-2xl p-6">
+      <h2 class="text-white text-xl font-semibold mb-4">Update Details</h2>
+      <form th:action="@{/books/update}" method="post" th:object="${book}" enctype="multipart/form-data" class="space-y-4">
+        <input type="hidden" th:field="*{id}"/>
+        <div>
+          <label class="block text-slate-200 mb-1">Book Title *</label>
+          <input id="title" name="title" th:field="*{title}" type="text" required class="w-full rounded-md bg-white/10 border border-white/20 text-white px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-fuchsia-500"/>
+        </div>
+        <div>
+          <label class="block text-slate-200 mb-1">Author *</label>
+          <input id="author" name="author" th:field="*{author}" type="text" required class="w-full rounded-md bg-white/10 border border-white/20 text-white px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-fuchsia-500"/>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-slate-200 mb-1">ISBN</label>
+            <input id="isbn" name="isbn" th:field="*{isbn}" type="text" class="w-full rounded-md bg-white/10 border border-white/20 text-white px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-fuchsia-500"/>
+          </div>
+          <div>
+            <label class="block text-slate-200 mb-1">Quantity</label>
+            <input id="quantity" name="quantity" th:field="*{quantity}" type="number" min="0" class="w-full rounded-md bg-white/10 border border-white/20 text-white px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-fuchsia-500"/>
+          </div>
+        </div>
+<!--        <div>-->
+<!--          <label class="block text-slate-200 mb-1">Category</label>-->
+<!--          <select id="category" name="category" th:field="*{category}" class="w-full rounded-md bg-white/10 border border-white/20 text-white px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-fuchsia-500">-->
+<!--            <option value="">&#45;&#45; Select Category &#45;&#45;</option>-->
+<!--            <option>Programming</option>-->
+<!--            <option>Fiction</option>-->
+<!--            <option>Science</option>-->
+<!--            <option>Non-fiction</option>-->
+<!--            <option>Education</option>-->
+<!--            <option>Comics</option>-->
+<!--            <option>History</option>-->
+<!--            <option>Biography</option>-->
+<!--          </select>-->
+<!--        </div>-->
+        <div>
+          <label class="block text-slate-200 mb-1">Cover Image</label>
+          <input id="cover" name="imageFile" type="file" accept="image/**" class="block w-full text-slate-200 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-fuchsia-600 file:text-white hover:file:bg-fuchsia-500"/>
+        </div>
+        <div>
+          <label class="block text-slate-200 mb-1">Description</label>
+          <textarea id="description" name="description" th:field="*{description}" rows="4" class="w-full rounded-md bg-white/10 border border-white/20 text-white px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-fuchsia-500"></textarea>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="featured" name="featured" type="checkbox" class="h-4 w-4 rounded border-white/30 bg-white/10 text-fuchsia-600 focus:ring-fuchsia-500"/>
+          <label for="featured" class="text-slate-200">Featured</label>
+        </div>
+        <div class="flex items-center gap-3 pt-2">
+          <button type="submit" class="px-4 py-2 rounded-md bg-fuchsia-600 text-white hover:bg-fuchsia-500 active:scale-[.98] transition">Update Book</button>
+          <a th:href="@{/}" class="px-4 py-2 rounded-md bg-white/10 text-slate-200 hover:bg-white/20 transition">Cancel</a>
+        </div>
+        <p id="formMsg" class="text-sm mt-2 text-slate-300"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  const eTitle = document.getElementById('title');
+  const eAuthor = document.getElementById('author');
+  const eCategory = document.getElementById('category');
+  const eCover = document.getElementById('cover');
+  const eFeatured = document.getElementById('featured');
+
+  const pTitle = document.getElementById('previewTitle');
+  const pAuthor = document.getElementById('previewAuthor');
+  const pCategory = document.getElementById('previewCategory');
+  const pFeatured = document.getElementById('previewFeatured');
+  const pCover = document.getElementById('previewCover');
+
+  const updatePreview = () => {
+    pTitle.textContent = eTitle.value || pTitle.textContent;
+    pAuthor.textContent = eAuthor.value ? ('by ' + eAuthor.value) : pAuthor.textContent;
+    pCategory.textContent = eCategory.value || pCategory.textContent;
+    pFeatured.classList.toggle('hidden', !eFeatured.checked);
+  };
+
+  eTitle.addEventListener('input', updatePreview);
+  eAuthor.addEventListener('input', updatePreview);
+  eCategory.addEventListener('change', updatePreview);
+  eFeatured.addEventListener('change', updatePreview);
+
+  eCover.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => { pCover.src = ev.target.result; };
+    reader.readAsDataURL(file);
+  });
+
+  updatePreview();
+</script>
+</body>
+</html>

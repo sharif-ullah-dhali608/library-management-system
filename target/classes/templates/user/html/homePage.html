@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/user/css/home.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+<body class="bg-gray-100">
+<header class="navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/static">Library System</a>
+    <nav id="navbar" class="navbar">
+      <div class="navbar-brand">
+        Library System
+      </div>
+      <ul class="navbar-nav">
+        <li class="nav-item active">
+          <a href="/" class="nav-link">Home</a>
+        </li>
+        <li class="nav-item">
+          <a href="" class="nav-link">Books</a>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link">
+            <i class="fas fa-bell"></i>
+            <span class="inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-600 bg-red-100 rounded-full" th:text="${notificationCount}">0</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <div id="profileInfo" class="profile-info" th:if="${currentMember != null}">
+            <img th:src="@{${currentMember.photoPath}}" alt="Profile" class="profile-image">
+          </div>
+          <div id="profileDropdown" class="dropdown-menu">
+            <div class="dropdown-item">
+              <i class="fas fa-user mr-2"></i> View Profile
+            </div>
+            <div class="dropdown-item">
+              <i class="fas fa-cog mr-2"></i> Settings
+            </div>
+            <div class="dropdown-divider"></div>
+            <a href="/logout" class="dropdown-item">
+              <i class="fas fa-sign-out-alt mr-2"></i> Logout
+            </a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!--  <section id="hero">-->
+<!--    <div class="container">-->
+<!--      <h1>Welcome to Our Library</h1>-->
+<!--      <p>Explore a vast collection of books, magazines, and resources. Find your next favorite read!</p>-->
+<!--      <img src="/static/Images/hero1%20(1).jpg" alt="Library Hero Image" class="hero-image">-->
+<!--      <a href="/books" class="borrow-button">Discover Books</a>-->
+<!--    </div>-->
+<!--  </section>-->
+  <section id="welcome" class="section bg-gray-50">
+    <div class="container">
+      <h1 class="section-title">Welcome to Our Library</h1>
+         <div class="hero-section">
+           <div class="hero-msg">
+             <p class="section-intro">Explore a vast collection of books, magazines, and resources.  Find your next favorite read!</p>
+           </div>
+         </div>
+      <a href="/books" class="borrow-button">Discover Books</a>
+    </div>
+  </section>
+
+
+    <section id="featured-books" class="section">
+      <div class="container">
+        <h2 class="section-title">Featured Books</h2>
+        <div class="book-list" th:if="${not #lists.isEmpty(books)}">
+          <div class="book-card" th:each="book : ${books}">
+            <a th:href="@{/view/details/{id}(id=${book.id})}" class="book-card-link">
+            <img alt="" th:src="@{${book.photosImagePath}}"  class="img-thumbnail"></a>
+            <a th:href="@{/view/details/{id}(id=${book.id})}" class="borrow-button">View Details</a>
+          </div>
+        </div>
+        <div class="book-list" th:if="${#lists.isEmpty(books)}">
+          No books available.
+        </div>
+        <div class="mt-8 text-center">
+          <a href="/books" class="text-blue-600 hover:text-blue-800 font-semibold">Explore All Books</a>
+        </div>
+      </div>
+    </section>
+
+<footer class="bg-gray-800 text-white py-4 text-center">
+  <p>© 2025 Library System. All rights reserved.</p>
+</footer>
+
+
+  <script>
+  const navLinks = document.querySelectorAll('.nav-link');
+  navLinks.forEach(link => {
+  if (link.getAttribute('href') === window.location.pathname) {
+  link.classList.add('active');
+  }
+  });
+
+  const profileInfo = document.getElementById('profileInfo');
+  const profileDropdown = document.getElementById('profileDropdown');
+
+  if (profileInfo && profileDropdown) {
+    profileInfo.addEventListener('click', () => {
+      profileInfo.classList.toggle('active');
+      profileDropdown.classList.toggle('active');
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!profileInfo.contains(event.target) && !profileDropdown.contains(event.target)) {
+        profileInfo.classList.remove('active');
+        profileDropdown.classList.remove('active');
+      }
+    });
+  }
+  </script>
+  </main>
+ </body>
+</html>

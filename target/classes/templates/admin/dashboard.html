@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Librarian Dashboard</title>
+  <link th:href="@{/css/admin/dashboard.css}" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+        integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"/>
+
+</head>
+<body > class="bg-gray-100">
+<div class="flex">
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <button id="sidebarToggle" class="sidebar-toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      <h1 class="text-xl font-semibold text-gray-800">Library System</h1>
+    </div>
+    <nav class="sidebar-menu">
+      <a href="/" class="sidebar-menu-item active">
+        <i class="fas fa-tachometer-alt"></i><span> Dashboard</span>
+      </a>
+      <a href="/books/add" class="sidebar-menu-item">
+        <i class="fas fa-book"></i><span> Add Books</span>
+      </a>
+      <a href="/members/add" class="sidebar-menu-item">
+        <i class="fas fa-users"></i><span>Add Members</span>
+      </a>
+      <a href="/members/list" class="sidebar-menu-item">
+        <i class="fas fa-users"></i><span> Members</span>
+      </a>
+      <a href="/borrow/add" class="sidebar-menu-item">
+        <i class="fas fa-arrow-right-from-bracket"></i><span> Borrow Requests</span>
+      </a>
+      <a href="/borrows/list" class="sidebar-menu-item">
+        <i class="fas fa-arrow-left-to-bracket"></i><span> Return Requests</span> <i class="fas fa-arrow-left-to-bracket"></i>
+      </a>
+      <a href="/librarian/reports" class="sidebar-menu-item">
+        <i class="fas fa-chart-bar"></i><span> Reports</span>
+      </a>
+      <a href="/librarian/settings" class="sidebar-menu-item">
+        <i class="fas fa-cog"></i><span> Settings</span>
+      </a>
+    </nav>
+    <div id="sidebarFooter" class="sidebar-footer">
+      <a href="/logout" class="sidebar-menu-item logout-button">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </a>
+    </div>
+  </aside>
+
+  <nav id="navbar" class="navbar fixed shadow-md">
+    <div class="navbar-brand">
+      Library Dashboard
+    </div>
+    <ul class="navbar-nav">
+      <li class="nav-item active">
+        <a href="/" class="nav-link">Home</a>
+      </li>
+      <li class="nav-item">
+        <a href="/home" class="nav-link">Books</a>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">
+          <i class="fas fa-bell"></i>
+          <span
+                  class="inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-600 bg-red-100 rounded-full">5</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <div id="profileInfo" class="profile-info" >
+<!--          <img alt="" th:src="*{'data:image/png;base64;,'+ book.image}" class="profile-image">-->
+          <img src="/Image/pic3.jpg" alt="Profile" class="profile-image">
+        </div>
+        <div id="profileDropdown" class="dropdown-menu">
+          <div class="dropdown-item">
+            <i class="fas fa-user mr-2"></i> View Profile
+          </div>
+          <div class="dropdown-item">
+            <i class="fas fa-cog mr-2"></i> Settings
+          </div>
+          <div class="dropdown-divider"></div>
+          <a href="/logout" class="dropdown-item">
+            <i class="fas fa-sign-out-alt mr-2"></i> Logout
+          </a>
+        </div>
+      </li>
+    </ul>
+  </nav>
+
+  <main id="main-content" class="main-content">
+    <div class="container">
+      <h1 class="text-3xl font-semibold text-gray-800 mb-6 text-center">Librarian Dashboard</h1>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+        <div class="dashboard-card">
+          <div class="dashboard-card-content">
+            <h2 class="dashboard-card-title">Total Books</h2>
+            <p id="totalBooks" class="dashboard-card-value" th:text="${totalBooks}">0</p>
+          </div>
+          <i class="fas fa-book dashboard-card-icon text-blue-400"></i>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="dashboard-card-content">
+            <h2 class="dashboard-card-title">Available Books</h2>
+            <p id="availableBooks" class="dashboard-card-value" th:text="${availableBooks}">0</p>
+          </div>
+          <i class="fas fa-check-circle dashboard-card-icon text-green-400"></i>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="dashboard-card-content">
+            <h2 class="dashboard-card-title">Borrowed Books</h2>
+            <p id="borrowedBooks" class="dashboard-card-value" th:text="${borrowedBooks}">0</p>
+          </div>
+          <i class="fas fa-arrow-right-from-bracket dashboard-card-icon text-yellow-400"></i>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="dashboard-card-content">
+            <h2 class="dashboard-card-title">Overdue Books</h2>
+            <p id="overdueBooks" class="dashboard-card-value" th:text="${overdueBooks}">0</p>
+          </div>
+          <i class="fas fa-exclamation-triangle dashboard-card-icon text-red-400"></i>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="dashboard-card-content">
+            <h2 class="dashboard-card-title">Total Members</h2>
+            <p id="totalMembers" class="dashboard-card-value" th:text="${totalMember}">0</p>
+          </div>
+          <i class="fas fa-users dashboard-card-icon text-purple-400"></i>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="dashboard-card-content">
+            <h2 class="dashboard-card-title">New Arrivals (Last 7 Days)</h2>
+            <p id="newArrivals" class="dashboard-card-value" th:text="${newArrivals}">0</p>
+          </div>
+          <i class="fas fa-plus-circle dashboard-card-icon text-teal-400"></i>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-lg shadow-sm p-6">
+          <h2 class="text-xl font-semibold text-gray-800 mb-4">Recent Borrow Requests</h2>
+          <ul id="recentBorrowRequests" class="recent-list">
+            <li th:each="request : ${recentBorrowRequests}" class="recent-list-item">
+              <div class="recent-list-item-info">
+                <span class="font-semibold" th:text="${request.member}"></span>
+                <span class="recent-list-item-details">requested</span>
+                <span class="font-italic" th:text="${request.book}"></span>
+              </div>
+              <div class="recent-list-item-details">
+                <span th:text="${request.date}"></span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-lg shadow-sm p-6">
+          <h2 class="text-xl font-semibold text-gray-800 mb-4">Recent Returns</h2>
+          <ul id="recentReturns" class="recent-list">
+            <li th:each="return : ${recentReturns}" class="recent-list-item">
+              <div class="recent-list-item-info">
+                <span class="font-semibold" th:text="${return.member}"></span>
+                <span class="recent-list-item-details">returned</span>
+                <span class="font-italic" th:text="${return.book}"></span>
+              </div>
+              <div class="recent-list-item-details d-flex align-items-center">
+                <i class="fas fa-arrow-left-to-bracket mr-2 text-green-500"></i>
+                <span th:text="${return.date}"></span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="book-table-container">
+        <h2 class="text-xl font-semibold text-gray-800 mb-4">Book List</h2>
+        <div class="mb-4">
+          <input type="text" id="searchBar" placeholder="Search by title or author..."
+                 class="search-bar">
+        </div>
+        <div class="table-responsive">
+          <table id="bookTable" class="min-w-full table-auto rounded-lg">
+            <thead class="bg-gray-200">
+            <tr>
+              <th class="px-4 py-2 text-left">Title</th>
+              <th class="px-4 py-2 text-left">Author</th>
+              <th class="px-4 py-2 text-left">ISBN</th>
+              <th class="px-4 py-2 text-left">Quantity</th>
+              <th class="px-4 py-2 text-center">Image</th>
+              <th id="action" class="px-4 py-2 text-center">Actions</th>
+
+            </tr>
+            </thead>
+            <tbody class="text-gray-700">
+            <tr th:each="book : ${books}">
+              <td th:text="${book.title}"></td>
+              <td th:text="${book.author}"></td>
+              <td th:text="${book.isbn}"></td>
+              <td th:text="${book.quantity}"></td>
+              <td>
+<!--                <img th:src="@{${book.photosImagePath}}" id=" profile-info"  class="profile-image">-->
+                <img th:src="${book.photosImagePath}" id="profile-info" class="profile-image w-12 h-12 rounded-full object-cover mx-auto">
+
+              </td>
+
+              <td class="px-4 py-2 text-center">
+                <div class="action-buttons">
+                  <a th:href="@{/books/edit/{id}(id=${book.id})}"
+                     class="edit-button">Edit</a>
+                  <a th:href="@{/books/delete/{id}(id=${book.id})}"
+                     class="delete-button"
+                     onclick="return confirm('Are you sure you want to delete this book?')">Delete</a>
+                </div>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+          <p id="noBooksMessage" class="text-center text-gray-500 hidden"
+             th:if="${books == null || books.isEmpty()}">No books found.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script th:src="@{/css/js/dashboard.js}"></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overdue Books</title>
+  <link rel="stylesheet" href="/user/css/home.css">
+  <link rel="stylesheet" href="/user/css/navber.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom CSS for the message box */
+    .message-box {
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #f0fdf4;
+      color: #15803d;
+      padding: 16px;
+      border-radius: 6px;
+      border: 1px solid #16a34a;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      z-index: 10;
+      opacity: 0;
+      transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+    }
+
+    .message-box.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .message-box.error {
+      background-color: #fee2e2;
+      color: #dc2626;
+      border-color: #dc2626;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 font-inter">
+<nav id="navbar" class="navbar">
+  <div class="navbar-brand">
+    Library System
+  </div>
+  <ul class="navbar-nav">
+    <li class="nav-item active">
+      <a href="/" class="nav-link">Home</a>
+    </li>
+    <li class="nav-item">
+      <a href="/home" class="nav-link">Books</a>
+    </li>
+    <li class="nav-item">
+      <a href="#" class="nav-link">
+        <i class="fas fa-bell"></i>
+        <span
+                class="inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-600 bg-red-100 rounded-full">5</span>
+      </a>
+    </li>
+    <li class="nav-item">
+      <div id="profileInfo" class="profile-info">
+        <img src="/Image/pic3.jpg" alt="Profile" class="profile-image">
+      </div>
+      <div id="profileDropdown" class="dropdown-menu">
+        <div class="dropdown-item">
+          <i class="fas fa-user mr-2"></i> View Profile
+        </div>
+        <div class="dropdown-item">
+          <i class="fas fa-cog mr-2"></i> Settings
+        </div>
+        <div class="dropdown-divider"></div>
+        <a href="/logout" class="dropdown-item">
+          <i class="fas fa-sign-out-alt mr-2"></i> Logout
+        </a>
+      </div>
+    </li>
+  </ul>
+</nav>
+<div class="flex">
+  <main class="flex-1 p-6">
+    <h1 class="text-2xl font-semibold text-gray-800 mb-6">Overdue Books</h1>
+
+    <div id="message-box" class="message-box"></div>
+
+    <div class="bg-white shadow-md rounded-lg p-4">
+      <table class="min-w-full table-auto rounded-lg hidden" id="overdue-table">
+        <thead class="bg-gray-200">
+        <tr>
+          <th class="px-4 py-2 text-left text-gray-600 font-semibold uppercase">Book Title</th>
+          <th class="px-4 py-2 text-left text-gray-600 font-semibold uppercase">Member Name</th>
+          <th class="px-4 py-2 text-left text-gray-600 font-semibold uppercase">Borrow Date</th>
+          <th class="px-4 py-2 text-left text-gray-600 font-semibold uppercase">Return Date</th>
+          <th class="px-4 py-2 text-left text-gray-600 font-semibold uppercase">Due Date</th>
+          <th class="px-4 py-2 text-left text-gray-600 font-semibold uppercase">Actions</th>
+        </tr>
+        </thead>
+        <tbody class="text-gray-700">
+        <tr th:each="borrow : ${borrows}" class="border-b border-gray-200">
+          <td class="px-4 py-2" th:text="${borrow.book.title}"></td>
+          <td class="px-4 py-2" th:text="${borrow.member.name}"></td>
+          <td class="px-4 py-2" th:text="${borrow.borrowDateAsString}"></td>
+          <td class="px-4 py-2" th:text="${borrow.getReturnDateAsString}"></td>
+          <td class="px-4 py-2" th:text="${borrow.dueDateAsString}"></td>
+
+<!--          <td class="px-4 py-2" th:text="${#dates.format(borrow.borrowDate, 'yyyy-MM-dd')}"></td>-->
+<!--          <td class="px-4 py-2 text-red-500" th:text="${#dates.format(borrow.dueDate, 'yyyy-MM-dd')}"></td>-->
+          <td class="px-4 py-2">
+            <a th:href="@{/return/{id}(id=${borrow.id})}" class="borrow-button-link">
+            <button  class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded return-button"
+                    th:data-borrow-id="${borrow.id}">
+              Return Book
+            </button>
+            </a>
+           </td>
+
+        </tr>
+        </tbody>
+      </table>
+      <div id="no-overdue-message" class="text-center py-4 text-gray-500">
+        No overdue books found.
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+  $(document).ready(function() {
+    // Function to display a message
+    function showMessage(message, type = 'success') {
+      const messageBox = $('#message-box');
+      messageBox.text(message);
+      messageBox.removeClass('success error').addClass(type);
+      messageBox.addClass('show');
+
+      setTimeout(() => {
+        messageBox.removeClass('show');
+      }, 3000);
+    }
+
+    // Check if there are any overdue books and show/hide message
+    if ($('.border-b').length > 0) { // changed selector to .border-b which is added to each row.
+      $('#overdue-table').removeClass('hidden');
+      $('#no-overdue-message').hide();
+    } else {
+      $('#overdue-table').addClass('hidden');
+      $('#no-overdue-message').show();
+    }
+    $(document).on('click', '.return-button', function() {
+      const borrowId = $(this).data('borrow-id');
+      const button = $(this); // Store the button element
+
+      $.ajax({
+        url: `/api/borrows/return/${borrowId}`,
+        type: 'POST',
+        success: function(response) {
+          showMessage(response);
+          // Remove the row from the table
+          button.closest('tr').fadeOut(300, function() {
+            $(this).remove();
+            // Check if there are any remaining overdue books and show/hide message
+            if ($('.return-button').length === 0) { // changed selector
+              $('#overdue-table').addClass('hidden');
+              $('#no-overdue-message').show();
+            }
+          });
+        },
+        error: function(xhr, status, error) {
+          showMessage('Error: ' + xhr.responseJSON.message, 'error');
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 800px;
+    margin: 50px auto;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out, opacity 0.3s ease; /* Added opacity transition */
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+
+.container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+    font-weight: 500;
+    animation: slideInDown 0.5s ease-in-out, fadeIn 0.5s ease-in-out; /* Added slide-in */
+}
+@keyframes slideInDown {
+    from {
+        transform: translateY(-50px);
+    }
+    to{
+        transform: translateY(0);
+    }
+}
+
+form {
+    margin-top: 20px;
+    display: flex; /* Enable flexbox for form elements */
+    flex-direction: column; /* Stack form elements vertically */
+    align-items: flex-end; /* Align items to the right */
+}
+
+.form-group {
+    margin-bottom: 25px;
+    animation: fadeIn 0.5s ease-in-out;
+    width: 100%; /* Ensure form groups take full width */
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #34495e;
+    transition: color 0.3s ease; /* Label color transition */
+}
+label:hover{
+    color: #4CAF50;
+}
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    font-size: 16px;
+    animation: slideInLeft 0.3s ease-in-out; /* Added slide-in animation to inputs */
+}
+@keyframes slideInLeft {
+    from{
+        transform: translateX(-20px);
+    }
+    to{
+        transform: translateX(0);
+    }
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+    border-color: #4CAF50;
+    outline: none;
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.submit-btn {
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease, box-shadow 0.3s ease;
+    font-size: 18px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    animation: pulse 2s infinite; /* Added pulse animation */
+    margin-left: auto; /* Push button to the right */
+}
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+}
+
+.submit-btn:hover {
+    background-color: #45a049;
+    transform: scale(1.02);
+    box-shadow: 0 3px 7px rgba(0, 0, 0, 0.25);
+
+}
+
+.submit-btn:active {
+    transform: scale(1);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.error-message {
+    color: #e74c3c;
+    margin-top: 8px;
+    font-size: 14px;
+    animation: shake 0.5s; /* Added shake animation */
+}
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+
+input[type="file"] {
+    margin-top: 10px;
+    font-size: 16px;
+    animation: fadeIn 0.5s ease-in-out;
+}

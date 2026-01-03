@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title >Library Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom CSS for the message box */
+        .message-box {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 16px 24px;
+            border-radius: 6px;
+            font-weight: 500;
+            z-index: 10;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+
+        .message-box.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(10px);
+        }
+
+        .message-box.success {
+            background-color: #86ef7d; /* Light green success */
+            color: #15803d;
+        }
+
+        .message-box.error {
+            background-color: #fca5a5; /* Light red error */
+            color: #991b1b;
+        }
+
+        /* Return Form Styles */
+        .return-form-container {
+            background-color: #f0fdf4; /* Very light green for form */
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 6px 10px -2px rgba(0, 0, 0, 0.15), 0 3px 7px -2px rgba(0, 0, 0, 0.07);
+            margin-bottom: 2rem;
+            max-width: 500px; /* Increased max-width for form */
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .return-form-container h2 {
+            font-size: 2.25rem; /* Larger heading */
+            font-weight: 600;
+            margin-bottom: 2rem;
+            color: #6d28d9; /* Darker purple */
+            text-align: center;
+        }
+
+        .return-form-container form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .return-form-container form div {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .return-form-container form label {
+            font-size: 1.1rem; /* Larger label */
+            font-weight: 600;
+            margin-bottom: 0.75rem; /* Increased margin */
+            color: #374151; /* Darker gray */
+        }
+
+        .return-form-container form select {
+            padding: 1rem; /* Increased padding */
+            border-radius: 8px;
+            border: 1px solid #d1d5db;
+            font-size: 1.1rem; /* Larger font */
+            transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+
+        .return-form-container form select:focus {
+            outline: none;
+            border-color: #6366f1; /* Focus color */
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        .return-form-container form button {
+            padding: 1rem 2rem; /* Increased vertical and horizontal padding */
+            border-radius: 8px;
+            font-size: 1.25rem; /* Larger font */
+            background-color: #6b7280;
+            color: white;
+            transition: background-color 0.2s ease-in-out, transform 0.2s ease-in-out; /* Added transform */
+            align-self: center; /* Center the button */
+            width: fit-content; /* Adjust button width to content */
+        }
+
+        .return-form-container form button:hover {
+            background-color: #4c1d95;
+            transform: translateY(-2px); /* Slight lift on hover */
+        }
+
+        .return-form-container form button:disabled {
+            background-color: #e5e7eb;
+            color: #9ca3af;
+            cursor: not-allowed;
+            opacity: 0.6;
+            transform: none; /* Reset transform when disabled */
+        }
+
+        /* Animation for message box */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(20px);
+            }
+        }
+
+        .message-box.show {
+            animation: slideIn 0.3s ease-in-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-inter">
+<div class="container mx-auto p-6">
+    <h1 class="text-3xl font-semibold text-blue-700 text-center mb-8" th:text="${title}"></h1>
+
+    <div id="message-box" class="message-box" th:if="${successMessage != null || errorMessage != null}"
+         th:classappend="${successMessage != null ? 'success' : 'error'}">
+        <span id="message-text" th:text="${successMessage != null ? successMessage : errorMessage}"></span>
+    </div>
+
+        <div class="return-form-container">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-6">Return Book</h2>
+            <form action="/return/book" method="post">
+                <div>
+                    <label for="borrowedBookId">Borrowed Book:</label>
+                    <select id="borrowedBookId" name="borrowedBookId" required>
+                        <option value="">Select a Book to Return</option>
+                        <option th:each="borrowedBook : ${borrowedBooks}" th:value="${borrowedBook.id}"
+                                th:text="${borrowedBook.book.title + ' - ' + borrowedBook.member.name}"></option>
+                    </select>
+                </div>
+                <button type="submit" class="bg-green-500 hover:bg-green-700 text-white font-bold">Return Book</button>
+            </form>
+        </div>
+<!--    </div>-->
+</div>
+
+
+</div>
+<script th:inline="javascript">
+    $(document).ready(function () {
+        var messageBox = $('#message-box');
+        if (messageBox.length) {
+            messageBox.addClass('show');
+            setTimeout(function () {
+                messageBox.removeClass('show');
+            }, 3000);
+        }
+    });
+    /*]]>*/
+</script>
+</body>
+</html>
