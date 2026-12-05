@@ -83,7 +83,7 @@
         <div class="book-list" th:if="${not #lists.isEmpty(books)}">
           <div class="book-card" th:each="book : ${books}">
             <a th:href="@{/view/details/{id}(id=${book.id})}" class="book-card-link">
-            <img alt="" th:src="@{${book.photosImagePath}}"  class="img-thumbnail"></a>
+            <img alt="Book cover" th:src="@{${book.photosImagePath}}" class="book-cover"></a>
             <a th:href="@{/view/details/{id}(id=${book.id})}" class="borrow-button">View Details</a>
           </div>
         </div>

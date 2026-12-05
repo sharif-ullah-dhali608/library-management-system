@@ -2,13 +2,16 @@ package bd.edu.seu.library_management_system.admin.controller;
 
 import bd.edu.seu.library_management_system.admin.model.Book;
 import bd.edu.seu.library_management_system.admin.service.BookService;
+import bd.edu.seu.library_management_system.admin.service.FileUploadService;
 import bd.edu.seu.library_management_system.admin.service.MemberService;
 import bd.edu.seu.library_management_system.user.service.BorrowedService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-
+import org.springframework.http.HttpStatus;
+import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -76,10 +79,21 @@ public class DashBoardController {
     }
 
     @PostMapping("/books/update")
-    public String updateBook(@ModelAttribute Book book, @RequestParam("imageFile") MultipartFile imageFile) throws IOException, IOException {
-        Book updatedBook = bookService.updateBooks(book); // You are updating the book.
-        book.setId(updatedBook.getId());
-        bookService.saveBook(book, imageFile);
+    public String updateBook(@ModelAttribute Book book, @RequestParam(value = "imageFile", required = false) MultipartFile imageFile) throws IOException {
+        Book existingBook = bookService.get(book.getId());
+        if (existingBook == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Book not found");
+        }
+
+        if (imageFile != null && !imageFile.isEmpty()) {
+            String fileName = StringUtils.cleanPath(imageFile.getOriginalFilename());
+            book.setImage(fileName);
+            FileUploadService.saveFile("book-photos/" + book.getId(), fileName, imageFile);
+        } else {
+            book.setImage(existingBook.getImage());
+        }
+
+        bookService.updateBooks(book);
         return "redirect:/";
     }
 

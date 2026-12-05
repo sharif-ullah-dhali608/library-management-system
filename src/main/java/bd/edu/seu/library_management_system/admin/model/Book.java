@@ -167,7 +167,7 @@ public class Book {
 
     public String getPhotosImagePath() {
         if (this.id == 0 || this.image == null || this.image.trim().isEmpty()) {
-            return "/images/avatar-default.jpg";
+            return "/Image/pic1.jpg";
         }
         return "/book-photos/" + this.id + "/" + this.image;
     }

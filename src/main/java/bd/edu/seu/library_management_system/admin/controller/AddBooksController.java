@@ -34,28 +34,20 @@ public class AddBooksController {
 
 
     @PostMapping("/add-book")
-    public String addBook(@ModelAttribute Book book , Model model, BindingResult bindingResult, RedirectAttributes redirectAttributes, @RequestParam("imageFile") MultipartFile imageFile) throws IOException, IOException {
+    public String addBook(@ModelAttribute Book book, BindingResult bindingResult, RedirectAttributes redirectAttributes, @RequestParam(value = "imageFile", required = false) MultipartFile imageFile) throws IOException {
         if(bindingResult.hasErrors()) {
             return "admin/addBooks";
         }
 
-        if(!imageFile.isEmpty()) {
+        if(imageFile != null && !imageFile.isEmpty()) {
             String fileName = StringUtils.cleanPath(imageFile.getOriginalFilename());
-
             book.setImage(fileName);
-
-            Book saveBook = bookService.saveBook(book, imageFile);
-
-
-            String uploadDir = "book-photos/"+saveBook.getId();
+            Book savedBook = bookService.saveBook(book, imageFile);
+            String uploadDir = "book-photos/" + savedBook.getId();
             FileUploadService.saveFile(uploadDir, fileName, imageFile);
-
+        } else {
+            bookService.saveBook(book, imageFile);
         }
-
-
-
-
-
 
         redirectAttributes.addFlashAttribute("message", "Customer saved successfully");
         return "redirect:/";
